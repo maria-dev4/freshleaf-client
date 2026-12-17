@@ -2,18 +2,22 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 import {
+  LuHeart,
   LuLayoutDashboard,
-  LuLeaf,
   LuLogOut,
   LuMenu,
+  LuSearch,
   LuShoppingCart,
   LuX,
 } from "react-icons/lu";
 import { useAuth } from "@/context/AuthContext";
 import { dashboardPath } from "@/lib/utils";
+
+const iconButton =
+  "flex h-10 w-10 items-center justify-center rounded-full bg-mint text-leaf transition hover:bg-leaf hover:text-white";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -21,6 +25,8 @@ export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
   const links = user
     ? [
@@ -44,6 +50,15 @@ export default function Navbar() {
     setMenuOpen(false);
     toast.success("Logged out successfully");
     router.push("/");
+  };
+
+  const handleSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const text = query.trim();
+    if (!text) return;
+    router.push(`/shop?search=${encodeURIComponent(text)}`);
+    setSearchOpen(false);
+    setQuery("");
   };
 
   return (
@@ -73,11 +88,27 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={() => setSearchOpen((open) => !open)}
+            aria-label="Search"
+            className={iconButton}
+          >
+            {searchOpen ? <LuX size={20} /> : <LuSearch size={20} />}
+          </button>
+
+          <Link
+            href="/dashboard/customer/wishlist"
+            aria-label="Wishlist"
+            className={iconButton}
+          >
+            <LuHeart size={20} />
+          </Link>
+
           <Link
             href="/dashboard/customer/cart"
             aria-label="Cart"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-mint text-leaf transition hover:bg-leaf hover:text-white"
+            className={iconButton}
           >
             <LuShoppingCart size={20} />
           </Link>
@@ -86,7 +117,7 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setProfileOpen((open) => !open)}
-                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-leaf-light bg-mint font-semibold text-leaf"
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-mint font-semibold text-leaf"
                 aria-label="Profile menu"
               >
                 {user.photoURL ? (
@@ -134,6 +165,26 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+
+      {searchOpen && (
+        <div className="border-t border-leaf/10 bg-cream">
+          <form
+            onSubmit={handleSearch}
+            className="page-container flex gap-3 py-3"
+          >
+            <input
+              autoFocus
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search vegetables, fruits, rice, milk..."
+              className="input-field"
+            />
+            <button type="submit" className="btn-primary shrink-0">
+              Search
+            </button>
+          </form>
+        </div>
+      )}
 
       {menuOpen && (
         <nav className="border-t border-leaf/10 bg-cream px-5 py-3 md:hidden">
