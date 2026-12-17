@@ -3,231 +3,155 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import toast from "react-hot-toast";
+import {
+  LuLayoutDashboard,
+  LuLeaf,
+  LuLogOut,
+  LuMenu,
+  LuShoppingCart,
+  LuX,
+} from "react-icons/lu";
 import { useAuth } from "@/context/AuthContext";
-import { cn, getInitials } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/#products", label: "Shop" },
-  { href: "/#about", label: "About" },
-  { href: "/#contact", label: "Contact" },
-];
+import { dashboardPath } from "@/lib/utils";
 
 export default function Navbar() {
+  const { user, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
-  const { user, loading, logout } = useAuth();
-  const [open, setOpen] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
-  const isActive = (href: string) => href === "/" && pathname === "/";
+  const links = user
+    ? [
+        { href: "/", label: "Home" },
+        { href: "/shop", label: "Shop" },
+        { href: dashboardPath(user.role), label: "Dashboard" },
+      ]
+    : [
+        { href: "/", label: "Home" },
+        { href: "/shop", label: "Shop" },
+        { href: "/login", label: "Login" },
+        { href: "/register", label: "Register" },
+      ];
 
-  async function handleLogout() {
-    setLoggingOut(true);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  const handleLogout = async () => {
     await logout();
-    setLoggingOut(false);
-    setOpen(false);
+    setProfileOpen(false);
+    setMenuOpen(false);
+    toast.success("Logged out successfully");
     router.push("/");
-  }
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-cream-200 bg-cream-50/85 backdrop-blur">
-      <nav
-        aria-label="Main"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
-      >
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5"
-        >
-          <span
-            aria-hidden
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-leaf-600 text-base text-white shadow-sm shadow-leaf-900/20"
-          >
-            🌿
+    <header className="sticky top-0 z-50 border-b border-leaf/10 bg-cream/90 backdrop-blur">
+      <div className="page-container flex h-16 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-leaf text-white">
+            <LuLeaf size={20} />
           </span>
-          <span className="text-lg font-semibold tracking-tight">
+          <span className="font-heading text-xl font-semibold text-leaf">
             FreshLeaf
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={cn(
-                  "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                  isActive(link.href)
-                    ? "bg-leaf-100 text-leaf-800"
-                    : "text-ink-700 hover:bg-leaf-50 hover:text-leaf-700",
-                )}
-              >
-                {link.label}
-              </Link>
-            </li>
+        <nav className="hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
+                isActive(link.href)
+                  ? "bg-mint text-leaf"
+                  : "text-ink/70 hover:bg-mint hover:text-leaf"
+              }`}
+            >
+              {link.label}
+            </Link>
           ))}
-        </ul>
+        </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          {loading ? (
-            <div
-              aria-hidden
-              className="h-9 w-28 animate-pulse rounded-full bg-cream-200"
-            />
-          ) : user ? (
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard/customer/cart"
+            aria-label="Cart"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-mint text-leaf transition hover:bg-leaf hover:text-white"
+          >
+            <LuShoppingCart size={20} />
+          </Link>
+
+          {user && (
+            <div className="relative">
+              <button
+                onClick={() => setProfileOpen((open) => !open)}
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-leaf-light bg-mint font-semibold text-leaf"
+                aria-label="Profile menu"
+              >
                 {user.photoURL ? (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={user.photoURL}
-                    alt=""
-                    className="h-9 w-9 rounded-full object-cover ring-2 ring-leaf-100"
+                    alt={user.name}
+                    className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-leaf-100 text-sm font-semibold text-leaf-800">
-                    {getInitials(user.name)}
-                  </span>
+                  user.name.charAt(0).toUpperCase()
                 )}
-                <div className="leading-tight">
-                  <p className="text-sm font-semibold">{user.name}</p>
-                  <p className="text-xs capitalize text-ink-500">
-                    {user.role}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                className="rounded-full border border-cream-200 px-3.5 py-2 text-sm font-medium text-ink-700 transition hover:border-leaf-300 hover:text-leaf-700 disabled:opacity-60"
-              >
-                {loggingOut ? "Signing out…" : "Sign out"}
               </button>
-            </div>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-ink-700 transition hover:text-leaf-700"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-full bg-leaf-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-leaf-900/20 transition hover:bg-leaf-700"
-              >
-                Create account
-              </Link>
-            </>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label="Toggle navigation"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cream-200 text-ink-700 transition hover:border-leaf-300 md:hidden"
-        >
-          <svg
-            aria-hidden
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.8}
-            strokeLinecap="round"
-            className="h-5 w-5"
-          >
-            {open ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
-      </nav>
-
-      {open ? (
-        <div
-          id="mobile-menu"
-          className="border-t border-cream-200 bg-cream-50 px-4 pt-3 pb-6 md:hidden"
-        >
-          <ul className="space-y-1">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "block rounded-xl px-3 py-2.5 text-sm font-medium",
-                    isActive(link.href)
-                      ? "bg-leaf-100 text-leaf-800"
-                      : "text-ink-700 hover:bg-leaf-50",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-4 border-t border-cream-200 pt-4">
-            {loading ? null : user ? (
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  {user.photoURL ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={user.photoURL}
-                      alt=""
-                      className="h-10 w-10 rounded-full object-cover ring-2 ring-leaf-100"
-                    />
-                  ) : (
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-leaf-100 text-sm font-semibold text-leaf-800">
-                      {getInitials(user.name)}
-                    </span>
-                  )}
-                  <div className="leading-tight">
-                    <p className="text-sm font-semibold">{user.name}</p>
-                    <p className="text-xs capitalize text-ink-500">
-                      {user.role}
+              {profileOpen && (
+                <div className="absolute right-0 mt-3 w-56 rounded-2xl border border-leaf/10 bg-white p-2 shadow-lg">
+                  <div className="border-b border-leaf/10 px-3 py-2">
+                    <p className="truncate text-sm font-semibold">
+                      {user.name}
                     </p>
+                    <p className="truncate text-xs text-ink/60">{user.email}</p>
                   </div>
+                  <Link
+                    href={dashboardPath(user.role)}
+                    onClick={() => setProfileOpen(false)}
+                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-mint"
+                  >
+                    <LuLayoutDashboard size={16} /> Dashboard
+                  </Link>
+                  <button
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                  >
+                    <LuLogOut size={16} /> Logout
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="w-full rounded-full border border-cream-200 px-3.5 py-2.5 text-sm font-medium text-ink-700 transition hover:border-leaf-300 hover:text-leaf-700 disabled:opacity-60"
-                >
-                  {loggingOut ? "Signing out…" : "Sign out"}
-                </button>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="/login"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full border border-cream-200 px-3 py-2.5 text-center text-sm font-medium text-ink-700"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setOpen(false)}
-                  className="rounded-full bg-leaf-600 px-3 py-2.5 text-center text-sm font-semibold text-white"
-                >
-                  Create account
-                </Link>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
+
+          <button
+            onClick={() => setMenuOpen((open) => !open)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-leaf md:hidden"
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <LuX size={24} /> : <LuMenu size={24} />}
+          </button>
         </div>
-      ) : null}
+      </div>
+
+      {menuOpen && (
+        <nav className="border-t border-leaf/10 bg-cream px-5 py-3 md:hidden">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className={`block rounded-lg px-4 py-3 text-sm font-medium ${
+                isActive(link.href) ? "bg-mint text-leaf" : "text-ink/70"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }
