@@ -1,107 +1,98 @@
 import Link from "next/link";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+} from "react-icons/fa6";
+import { LuLeaf, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 
-const shopLinks = [
-  { href: "/#products", label: "Fruit & veg" },
-  { href: "/#products", label: "Bakery" },
-  { href: "/#products", label: "Dairy & eggs" },
-  { href: "/#products", label: "Pantry" },
-];
-
-const companyLinks = [
-  { href: "/#about", label: "Our story" },
-  { href: "/login", label: "Sign in" },
-  { href: "/register", label: "Create account" },
+const socials = [
+  { icon: FaFacebookF, label: "Facebook", href: "https://facebook.com" },
+  { icon: FaXTwitter, label: "X", href: "https://x.com" },
+  { icon: FaInstagram, label: "Instagram", href: "https://instagram.com" },
+  { icon: FaLinkedinIn, label: "LinkedIn", href: "https://linkedin.com" },
 ];
 
 export default function Footer() {
   return (
-    <footer
-      id="contact"
-      className="scroll-mt-20 border-t border-leaf-900 bg-leaf-950 text-leaf-100"
-    >
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-leaf-600 text-base text-white"
-            >
-              🌿
+    <footer className="mt-20 bg-leaf text-white">
+      <div className="page-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Link href="/" className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-leaf">
+              <LuLeaf size={20} />
             </span>
-            <span className="text-lg font-semibold tracking-tight text-white">
+            <span className="font-heading text-xl font-semibold">
               FreshLeaf
             </span>
-          </div>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-leaf-200/80">
-            A small team, a short supply chain and a weekly basket that lands on
-            your doorstep the same day it leaves the farm.
-          </p>
-          <p className="mt-6 text-xs text-leaf-400">
-            Open Monday to Saturday, 7am – 8pm
+          </Link>
+          <p className="mt-4 text-sm leading-relaxed text-white/75">
+            Fresh groceries from trusted local stores, delivered to your door.
           </p>
         </div>
-
-        <nav aria-label="Shop">
-          <h2 className="text-sm font-semibold text-white">Shop</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {shopLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className="text-leaf-200/80 transition hover:text-leaf-300"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
 
         <div>
-          <nav aria-label="Company">
-            <h2 className="text-sm font-semibold text-white">Company</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {companyLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-leaf-200/80 transition hover:text-leaf-300"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <h2 className="mt-8 text-sm font-semibold text-white">Contact</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-leaf-200/80">
+          <h3 className="mb-4 text-base font-semibold">Quick links</h3>
+          <ul className="space-y-2 text-sm text-white/75">
             <li>
-              <a
-                href="mailto:hello@freshleaf.example"
-                className="transition hover:text-leaf-300"
-              >
-                hello@freshleaf.example
-              </a>
+              <Link href="/" className="hover:text-white">
+                Home
+              </Link>
             </li>
             <li>
-              <a
-                href="tel:+15550102030"
-                className="transition hover:text-leaf-300"
-              >
-                +1 (555) 010-2030
-              </a>
+              <Link href="/shop" className="hover:text-white">
+                Shop
+              </Link>
             </li>
-            <li>42 Market Lane, Portland</li>
+            <li>
+              <Link href="/login" className="hover:text-white">
+                Login
+              </Link>
+            </li>
+            <li>
+              <Link href="/register" className="hover:text-white">
+                Register
+              </Link>
+            </li>
           </ul>
         </div>
-      </div>
 
-      <div className="border-t border-leaf-900">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-leaf-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© 2026 FreshLeaf. Grown with care.</p>
-          <p>Made for people who read the label.</p>
+        <div>
+          <h3 className="mb-4 text-base font-semibold">Contact</h3>
+          <ul className="space-y-3 text-sm text-white/75">
+            <li className="flex items-center gap-2">
+              <LuMapPin size={16} /> Cumilla, Bangladesh
+            </li>
+            <li className="flex items-center gap-2">
+              <LuPhone size={16} /> +880 1700 000000
+            </li>
+            <li className="flex items-center gap-2">
+              <LuMail size={16} /> support@freshleaf.com
+            </li>
+          </ul>
         </div>
+
+        <div>
+          <h3 className="mb-4 text-base font-semibold">Follow us</h3>
+          <div className="flex gap-3">
+            {socials.map(({ icon: Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-sun"
+              >
+                <Icon size={16} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/15 py-5 text-center text-sm text-white/70">
+        © {new Date().getFullYear()} FreshLeaf. All rights reserved.
       </div>
     </footer>
   );
