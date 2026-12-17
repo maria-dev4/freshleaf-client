@@ -50,11 +50,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-leaf/10 bg-cream/90 backdrop-blur">
       <div className="page-container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-leaf text-white">
-            <LuLeaf size={20} />
-          </span>
-          <span className="font-heading text-xl font-semibold text-leaf">
-            FreshLeaf
+          <img src="/icon.svg" alt="FreshLeaf" className="h-10 w-10" />
+          <span className="font-heading text-2xl font-bold">
+            <span className="text-leaf">Fresh</span>
+            <span className="text-leaf-light">Leaf</span>
           </span>
         </Link>
 

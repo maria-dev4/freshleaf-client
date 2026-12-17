@@ -20,8 +20,8 @@ export default function Footer() {
       <div className="page-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-leaf">
-              <LuLeaf size={20} />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white">
+              <img src="/icon.svg" alt="FreshLeaf" className="h-8 w-8" />
             </span>
             <span className="font-heading text-xl font-semibold">
               FreshLeaf

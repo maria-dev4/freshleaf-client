@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-leaf: #14613b;
-  --color-leaf-light: #2e9e63;
-  --color-mint: #e8f5ec;
-  --color-cream: #fbf8f1;
-  --color-ink: #1c2b23;
-  --color-sun: #f28c28;
+  --color-primary: #a8c58a;
+  --color-secondary: #c5dfa8;
+  --color-cream: #fffdf2;
+  --color-mint: #e5f2d8;
+  --color-leaf: #405b35;
+  --color-leaf-light: #7c9a66;
+  --color-ink: #2f4028;
+  --color-sun: #ffd978;
+  --color-peach: #ffb77a;
 }
 
 @theme inline {
   --font-sans: var(--font-inter);
   --font-heading: var(--font-poppins);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -20,10 +27,16 @@ body {
   font-family: var(--font-inter), sans-serif;
 }
 
+::selection {
+  background: var(--color-secondary);
+  color: var(--color-leaf);
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--font-poppins), sans-serif;
+  color: var(--color-leaf);
 }
 
 .btn-primary {
@@ -31,29 +44,31 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--color-leaf);
-  color: #fff;
+  background: var(--color-peach);
+  color: var(--color-leaf);
   padding: 0.65rem 1.4rem;
   border-radius: 0.75rem;
-  font-weight: 500;
-  transition: background 0.2s, transform 0.2s;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-primary:hover {
-  background: var(--color-leaf-light);
-  transform: translateY(-1px);
+  background: var(--color-sun);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(255, 183, 122, 0.35);
 }
 
 .btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .input-field {
   width: 100%;
   background: #fff;
-  border: 1px solid #d5e3da;
+  border: 1px solid var(--color-secondary);
   border-radius: 0.75rem;
   padding: 0.7rem 1rem;
   outline: none;
@@ -62,7 +77,7 @@ h3 {
 
 .input-field:focus {
   border-color: var(--color-leaf-light);
-  box-shadow: 0 0 0 3px rgba(46, 158, 99, 0.18);
+  box-shadow: 0 0 0 3px rgba(168, 197, 138, 0.35);
 }
 
 .page-container {
