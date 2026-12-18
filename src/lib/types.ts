@@ -12,3 +12,8 @@ export type Product = {
   store: string
   storeName: string
 }
+
+export type CartItem = {
+  product: Product
+  quantity: number
+}
