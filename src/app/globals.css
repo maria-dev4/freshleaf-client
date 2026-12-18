@@ -86,3 +86,24 @@ h3 {
   margin: 0 auto;
   padding: 0 1.25rem;
 }
+
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    rgba(197, 223, 168, 0.35) 30%,
+    rgba(255, 253, 242, 0.95) 50%,
+    rgba(197, 223, 168, 0.35) 70%
+  );
+  background-size: 200% 100%;
+  border-radius: 1rem;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
