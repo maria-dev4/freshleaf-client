@@ -1,8 +1,24 @@
+import Hero from "@/components/Hero";
+import CategorySection from "@/components/CategorySection";
+import FeaturesSection from "@/components/FeaturesSection";
+import WaveDivider from "@/components/WaveDivider";
+
 export default function Home() {
   return (
-    <section className="page-container py-24 text-center">
-      <h1 className="text-4xl font-bold text-leaf">FreshLeaf</h1>
-      <p className="mt-3 text-ink/70">Home page coming soon</p>
-    </section>
+    <>
+      <Hero />
+      <CategorySection />
+      <WaveDivider
+        variant="gentle"
+        bg="var(--color-cream)"
+        fill="var(--color-secondary)"
+      />
+      <FeaturesSection />
+      <WaveDivider
+        variant="organic"
+        bg="var(--color-secondary)"
+        fill="var(--color-cream)"
+      />
+    </>
   );
 }
