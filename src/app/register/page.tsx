@@ -70,7 +70,7 @@ export default function RegisterPage() {
         <h1 className="text-center text-3xl font-bold text-leaf">
           Create account
         </h1>
-        <p className="mt-2 text-center text-sm text-ink/60">
+        <p className="mt-2 text-center text-sm text-ink/75">
           Join FreshLeaf and start shopping fresh
         </p>
 
@@ -149,7 +149,7 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-ink/70">
+        <p className="mt-6 text-center text-sm text-ink/80">
           Already have an account?{" "}
           <Link
             href="/login"

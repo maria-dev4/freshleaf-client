@@ -26,7 +26,7 @@ export default function FeaturedProducts() {
     <section className="page-container py-12 sm:py-16">
       <Reveal className="text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">Featured products</h2>
-        <p className="mx-auto mt-3 max-w-xl text-ink/70">
+        <p className="mx-auto mt-3 max-w-xl text-ink/80">
           Hand-picked groceries from our partner stores, fresh and ready for
           your basket.
         </p>
@@ -36,7 +36,7 @@ export default function FeaturedProducts() {
         {loading ? (
           <ProductSkeletons />
         ) : failed ? (
-          <p className="rounded-2xl bg-white p-8 text-center text-ink/70">
+          <p className="rounded-2xl bg-white p-8 text-center text-ink/80">
             We could not load products right now. Please try again in a moment.
           </p>
         ) : products.length === 0 ? (
@@ -45,7 +45,7 @@ export default function FeaturedProducts() {
             <p className="mt-3 font-semibold text-leaf">
               No products are available yet
             </p>
-            <p className="mt-1 text-sm text-ink/60">
+            <p className="mt-1 text-sm text-ink/75">
               Please check back soon for fresh arrivals.
             </p>
           </div>

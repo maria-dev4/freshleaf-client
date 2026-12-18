@@ -30,7 +30,7 @@ export default function SpecialOffers() {
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
             Special offers
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-ink/70">
+          <p className="mx-auto mt-3 max-w-xl text-ink/80">
             Save more on everyday groceries with these active discounts.
           </p>
         </Reveal>
@@ -42,7 +42,7 @@ export default function SpecialOffers() {
             ))}
 
           {!loading && products.length === 0 && (
-            <p className="col-span-full rounded-2xl bg-white p-8 text-center text-ink/70">
+            <p className="col-span-full rounded-2xl bg-white p-8 text-center text-ink/80">
               No special offers are running right now. New deals are coming
               soon.
             </p>
@@ -75,7 +75,7 @@ export default function SpecialOffers() {
                     <h3 className="line-clamp-1 text-base font-semibold">
                       {product.name}
                     </h3>
-                    <p className="text-xs text-ink/60">
+                    <p className="text-xs text-ink/75">
                       {product.unit} · {product.storeName}
                     </p>
                     <p className="mt-2 text-xl font-bold text-leaf">

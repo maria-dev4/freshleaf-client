@@ -105,7 +105,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-2 line-clamp-1 text-base font-semibold">
           {product.name}
         </h3>
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/60">
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-ink/75">
           <LuStore size={13} />
           <span className="truncate">{product.storeName}</span>
         </p>
@@ -118,7 +118,7 @@ export default function ProductCard({ product }: { product: Product }) {
                 ৳{product.price}
               </span>
             )}
-            <span className="ml-1 text-xs font-normal text-ink/60">
+            <span className="ml-1 text-xs font-normal text-ink/75">
               / {product.unit}
             </span>
           </p>

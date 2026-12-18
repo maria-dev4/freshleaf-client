@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -67,7 +67,7 @@ function FeaturedCard({ product }: { product: Product }) {
       <p className="mt-2 truncate text-sm font-semibold text-leaf">
         {product.name}
       </p>
-      <p className="text-xs text-ink/60">{product.unit}</p>
+      <p className="text-xs text-ink/75">{product.unit}</p>
       <p className="mt-0.5 text-sm font-bold text-leaf">
         ৳{product.finalPrice}
         {hasOffer && (
@@ -162,7 +162,7 @@ export default function Hero() {
                 className={`relative shrink-0 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors ${
                   isActive
                     ? "text-leaf"
-                    : "text-ink/70 hover:bg-mint hover:text-leaf"
+                    : "text-ink/80 hover:bg-mint hover:text-leaf"
                 }`}
               >
                 {isActive && (
@@ -198,12 +198,19 @@ export default function Hero() {
                   exit={{ opacity: 0, transition: { duration: 0.3 } }}
                   className="absolute inset-0"
                 >
-                  <motion.img
+                  <motion.div
                     variants={imageVariants}
-                    src={current.image}
-                    alt={current.name}
-                    className="h-full w-full object-cover"
-                  />
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={current.image}
+                      alt=""
+                      fill
+                      priority={active === 0}
+                      sizes="(max-width: 1024px) 100vw, 900px"
+                      className="object-cover"
+                    />
+                  </motion.div>
                 </motion.div>
               </AnimatePresence>
             </motion.div>

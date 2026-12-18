@@ -2,31 +2,63 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import {
+  LuClipboardList,
   LuHeart,
   LuLayoutDashboard,
   LuLogOut,
   LuMenu,
   LuSearch,
   LuShoppingCart,
+  LuUserRound,
   LuX,
 } from "react-icons/lu";
 import { useAuth } from "@/context/AuthContext";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { dashboardPath } from "@/lib/utils";
 
 const iconButton =
-  "flex h-10 w-10 items-center justify-center rounded-full bg-mint text-leaf transition hover:bg-leaf hover:text-white";
+  "relative flex h-10 w-10 items-center justify-center rounded-full bg-mint text-leaf transition hover:bg-leaf hover:text-white";
+
+function Badge({ value }: { value: number }) {
+  if (value <= 0) return null;
+  return (
+    <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-peach px-1 text-[11px] font-bold text-ink">
+      {value > 99 ? "99+" : value}
+    </span>
+  );
+}
+
+const menuItemClass =
+  "flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink hover:bg-mint";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const { count: cartCount } = useCart();
+  const { count: wishCount } = useWishlist();
   const pathname = usePathname();
   const router = useRouter();
+  const profileRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
 
   const links = user
     ? [
@@ -41,8 +73,17 @@ export default function Navbar() {
         { href: "/register", label: "Register" },
       ];
 
+  const base = user ? dashboardPath(user.role) : "";
+  const ordersLink =
+    user?.role === "admin"
+      ? { href: `${base}/transactions`, label: "Transactions" }
+      : user?.role === "manager"
+        ? { href: `${base}/orders`, label: "Manage Orders" }
+        : { href: `${base}/orders`, label: "My Orders" };
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const firstName = user ? user.name.split(" ")[0] : "";
 
   const handleLogout = async () => {
     await logout();
@@ -80,7 +121,7 @@ export default function Navbar() {
               className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
                 isActive(link.href)
                   ? "bg-mint text-leaf"
-                  : "text-ink/70 hover:bg-mint hover:text-leaf"
+                  : "text-ink/80 hover:bg-mint hover:text-leaf"
               }`}
             >
               {link.label}
@@ -89,6 +130,12 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {user && (
+            <span className="hidden text-sm font-medium text-leaf xl:block">
+              Happy Shopping, {firstName}!
+            </span>
+          )}
+
           <button
             onClick={() => setSearchOpen((open) => !open)}
             aria-label="Search"
@@ -103,54 +150,74 @@ export default function Navbar() {
             className={iconButton}
           >
             <LuHeart size={20} />
+            <Badge value={wishCount} />
           </Link>
 
           <Link
+            id="nav-cart"
             href="/dashboard/customer/cart"
             aria-label="Cart"
             className={iconButton}
           >
             <LuShoppingCart size={20} />
+            <Badge value={cartCount} />
           </Link>
 
           {user && (
-            <div className="relative">
+            <div ref={profileRef} className="relative">
               <button
                 onClick={() => setProfileOpen((open) => !open)}
-                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-mint font-semibold text-leaf"
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-mint text-leaf"
                 aria-label="Profile menu"
+                aria-expanded={profileOpen}
               >
                 {user.photoURL ? (
                   <img
                     src={user.photoURL}
-                    alt={user.name}
+                    alt=""
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  user.name.charAt(0).toUpperCase()
+                  <LuUserRound size={20} />
                 )}
               </button>
               {profileOpen && (
-                <div className="absolute right-0 mt-3 w-56 rounded-2xl border border-leaf/10 bg-white p-2 shadow-lg">
+                <div className="absolute right-0 mt-3 w-60 rounded-2xl border border-leaf/10 bg-white p-2 shadow-lg">
                   <div className="border-b border-leaf/10 px-3 py-2">
-                    <p className="truncate text-sm font-semibold">
+                    <p className="truncate text-sm font-semibold text-ink">
                       {user.name}
                     </p>
-                    <p className="truncate text-xs text-ink/60">{user.email}</p>
+                    <p className="truncate text-xs text-ink/75">{user.email}</p>
                   </div>
-                  <Link
-                    href={dashboardPath(user.role)}
-                    onClick={() => setProfileOpen(false)}
-                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-mint"
-                  >
-                    <LuLayoutDashboard size={16} /> Dashboard
-                  </Link>
-                  <button
-                    onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
-                  >
-                    <LuLogOut size={16} /> Logout
-                  </button>
+                  <div className="mt-1">
+                    <Link
+                      href={`${base}/profile`}
+                      onClick={() => setProfileOpen(false)}
+                      className={menuItemClass}
+                    >
+                      <LuUserRound size={16} /> My Profile
+                    </Link>
+                    <Link
+                      href={ordersLink.href}
+                      onClick={() => setProfileOpen(false)}
+                      className={menuItemClass}
+                    >
+                      <LuClipboardList size={16} /> {ordersLink.label}
+                    </Link>
+                    <Link
+                      href={base}
+                      onClick={() => setProfileOpen(false)}
+                      className={menuItemClass}
+                    >
+                      <LuLayoutDashboard size={16} /> My Dashboard
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50"
+                    >
+                      <LuLogOut size={16} /> Logout
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -188,13 +255,18 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav className="border-t border-leaf/10 bg-cream px-5 py-3 md:hidden">
+          {user && (
+            <p className="px-4 pb-2 text-sm font-semibold text-leaf">
+              Happy Shopping, {firstName}!
+            </p>
+          )}
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               className={`block rounded-lg px-4 py-3 text-sm font-medium ${
-                isActive(link.href) ? "bg-mint text-leaf" : "text-ink/70"
+                isActive(link.href) ? "bg-mint text-leaf" : "text-ink/80"
               }`}
             >
               {link.label}

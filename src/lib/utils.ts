@@ -2,7 +2,10 @@ import axios from 'axios'
 
 export const getErrorMessage = (error: unknown) => {
   if (axios.isAxiosError(error)) {
-    return error.response?.data?.message || 'Something went wrong'
+    if (error.response) {
+      return error.response.data?.message || 'Something went wrong'
+    }
+    return 'Cannot reach the server. Please try again shortly.'
   }
   return 'Something went wrong'
 }

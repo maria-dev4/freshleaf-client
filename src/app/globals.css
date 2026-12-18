@@ -6,7 +6,7 @@
   --color-cream: #fffdf2;
   --color-mint: #e5f2d8;
   --color-leaf: #405b35;
-  --color-leaf-light: #7c9a66;
+  --color-leaf-light: #567544;
   --color-ink: #2f4028;
   --color-sun: #ffd978;
   --color-peach: #ffb77a;
@@ -45,11 +45,14 @@ h3 {
   justify-content: center;
   gap: 0.5rem;
   background: var(--color-peach);
-  color: var(--color-leaf);
+  color: var(--color-ink);
   padding: 0.65rem 1.4rem;
   border-radius: 0.75rem;
   font-weight: 600;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .btn-primary:hover {
@@ -72,7 +75,9 @@ h3 {
   border-radius: 0.75rem;
   padding: 0.7rem 1rem;
   outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .input-field:focus {
@@ -105,5 +110,74 @@ h3 {
   }
   to {
     background-position: -200% 0;
+  }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-leaf);
+  background: transparent;
+  padding: 0.55rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--color-mint);
+  border-color: var(--color-leaf-light);
+  transform: translateY(-2px);
+}
+
+.glow-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(168, 197, 138, 0.45);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.glow-card:hover {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 3px rgba(168, 197, 138, 0.35),
+    0 14px 32px rgba(64, 91, 53, 0.15);
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.shine:hover::after {
+  animation: shine-sweep 0.9s ease;
+}
+
+@keyframes shine-sweep {
+  from {
+    left: -75%;
+  }
+  to {
+    left: 130%;
   }
 }

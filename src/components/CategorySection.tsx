@@ -26,7 +26,7 @@ export default function CategorySection() {
     <section className="page-container py-12 sm:py-16">
       <Reveal className="text-center">
         <h2 className="text-3xl font-bold sm:text-4xl">Shop by category</h2>
-        <p className="mx-auto mt-3 max-w-xl text-ink/70">
+        <p className="mx-auto mt-3 max-w-xl text-ink/80">
           Pick a category and jump straight to the freshest picks.
         </p>
       </Reveal>
@@ -46,7 +46,7 @@ export default function CategorySection() {
                 <h3 className="mt-4 text-base font-semibold sm:text-lg">
                   {category.short}
                 </h3>
-                <p className="mt-1 text-sm text-ink/60">
+                <p className="mt-1 text-sm text-ink/75">
                   {counts === null
                     ? "\u00A0"
                     : `${counts[category.name] ?? 0} items`}

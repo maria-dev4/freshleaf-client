@@ -81,7 +81,7 @@ export default function LoginPage() {
         <h1 className="text-center text-3xl font-bold text-leaf">
           Welcome back
         </h1>
-        <p className="mt-2 text-center text-sm text-ink/60">
+        <p className="mt-2 text-center text-sm text-ink/75">
           Login to continue shopping with FreshLeaf
         </p>
         <Suspense
@@ -89,7 +89,7 @@ export default function LoginPage() {
         >
           <LoginForm />
         </Suspense>
-        <p className="mt-6 text-center text-sm text-ink/70">
+        <p className="mt-6 text-center text-sm text-ink/80">
           New to FreshLeaf?{" "}
           <Link
             href="/register"
