@@ -30,6 +30,10 @@ type AuthValue = {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  googleLogin: (
+    credential: string,
+    role: "customer" | "manager",
+  ) => Promise<User>;
   register: (data: RegisterData) => Promise<void>;
   logout: () => Promise<void>;
   updateUser: (user: User) => void;
@@ -55,6 +59,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return res.data.user as User;
   };
 
+  const googleLogin = async (
+    credential: string,
+    role: "customer" | "manager",
+  ) => {
+    const res = await api.post("/auth/google", { credential, role });
+    setUser(res.data.user);
+    return res.data.user as User;
+  };
+
   const register = async (data: RegisterData) => {
     await api.post("/auth/register", data);
   };
@@ -66,7 +79,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, register, logout, updateUser: setUser }}
+      value={{
+        user,
+        loading,
+        login,
+        googleLogin,
+        register,
+        logout,
+        updateUser: setUser,
+      }}
     >
       {children}
     </AuthContext.Provider>
