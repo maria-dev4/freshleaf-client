@@ -59,7 +59,7 @@ function FeaturedCard({ product }: { product: Product }) {
       <div className="h-20 overflow-hidden rounded-xl bg-mint">
         <img
           src={product.image}
-          alt={product.name}
+          alt=" "
           loading="lazy"
           className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
         />

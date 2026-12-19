@@ -63,7 +63,7 @@ export default function SpecialOffers() {
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-cream">
                     <img
                       src={product.image}
-                      alt={product.name}
+                      alt=" "
                       loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                     />
