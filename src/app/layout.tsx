@@ -5,6 +5,7 @@ import Providers from "./providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import ChatWidget from "@/components/ChatWidget";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const poppins = Poppins({
@@ -32,6 +33,7 @@ export default function RootLayout({
           <Navbar />
           <main className="min-h-[70vh]">{children}</main>
           <Footer />
+          <ChatWidget />
         </Providers>
       </body>
     </html>
