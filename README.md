@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FreshLeaf (Client)
 
-## Getting Started
+FreshLeaf is an online grocery marketplace and delivery platform. Customers browse stores and products, add items to a cart, pay by Cash on Delivery or card (Stripe) and track orders. Store managers manage their own products and orders, and admins monitor the whole platform.
 
-First, run the development server:
+**Live site:** LIVE_URL
+**Server repository:** SERVER_REPO
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Key features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Role based access: Customer, Store Manager and Admin dashboards connected to real data
+- Hero with synced category sidebar, featured products, special offers and animated sections
+- Shop page with search, category, price, stock, offer and store filters, sorting and pagination
+- Product details with login guard and redirect back after login
+- Cart with quantity controls, flying add to cart animation and wishlist
+- Checkout with delivery address, Cash on Delivery and Stripe payment, success, fail and cancel pages
+- My Orders with order cancellation, manager order status updates, admin transactions with filters
+- Dashboard analytics and charts powered by MongoDB aggregation
+- AI Grocery Assistant powered by Google Gemini
+- Email and password login, Google login, forgot and reset password
+- Skeleton loaders, empty states, custom 404 and error pages, fully responsive design
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## npm packages used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+next, react, react-dom, tailwindcss, @tailwindcss/postcss, framer-motion, axios, react-hot-toast, react-icons, recharts, @react-oauth/google, typescript, eslint
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the values
+3. `npm run dev` and open http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `API_URL`: address of the FreshLeaf server
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`: Google OAuth web client id
