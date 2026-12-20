@@ -10,12 +10,21 @@ import {
   LuStore,
   LuTrash2,
 } from "react-icons/lu";
+import toast from "react-hot-toast";
 import { useCart } from "@/context/CartContext";
 
 export default function CartPage() {
-  const { items, count, total, loading, updateQuantity, removeItem } =
-    useCart();
+  const {
+    items,
+    count,
+    total,
+    loading,
+    updateQuantity,
+    removeItem,
+    clearCart,
+  } = useCart();
   const [busyId, setBusyId] = useState("");
+  const [clearing, setClearing] = useState(false);
 
   const change = async (productId: string, quantity: number) => {
     setBusyId(productId);
@@ -29,10 +38,34 @@ export default function CartPage() {
     setBusyId("");
   };
 
+  const removeAll = async () => {
+    if (!window.confirm("Remove all items from your cart?")) return;
+    setClearing(true);
+    await clearCart();
+    toast.success("All items removed from your cart");
+    setClearing(false);
+  };
+
   return (
     <div>
-      <h1 className="text-2xl font-bold sm:text-3xl">My Cart</h1>
-      <p className="mt-1 text-ink/80">Review your groceries before checkout.</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold sm:text-3xl">My Cart</h1>
+          <p className="mt-1 text-ink/80">
+            Review your groceries before checkout.
+          </p>
+        </div>
+        {items.length > 0 && (
+          <button
+            onClick={removeAll}
+            disabled={clearing}
+            className="inline-flex items-center gap-2 rounded-xl border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+          >
+            <LuTrash2 size={16} />
+            {clearing ? "Removing..." : "Remove all"}
+          </button>
+        )}
+      </div>
 
       {loading && items.length === 0 ? (
         <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_22rem]">

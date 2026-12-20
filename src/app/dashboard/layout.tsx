@@ -23,12 +23,13 @@ function DashboardSkeleton() {
 }
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const section = pathname.split("/")[2];
+  const validRole = Boolean(user && roles.includes(user.role));
   const wrongRole = Boolean(
-    user && roles.includes(section) && section !== user.role,
+    user && validRole && roles.includes(section) && section !== user.role,
   );
 
   useEffect(() => {
@@ -42,6 +43,35 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   if (loading || !user || wrongRole) {
     return <DashboardSkeleton />;
+  }
+
+  if (!validRole) {
+    return (
+      <section className="page-container flex min-h-[60vh] flex-col items-center justify-center text-center">
+        <h1 className="text-2xl font-bold">
+          We could not recognise your account type
+        </h1>
+        <p className="mt-3 max-w-md text-ink/80">
+          Your account role is "{String(user.role ?? "missing")}", which this
+          site does not support. Please logout and login again, or contact
+          support.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            onClick={async () => {
+              await logout();
+              router.push("/login");
+            }}
+            className="btn-primary"
+          >
+            Logout
+          </button>
+          <Link href="/" className="btn-outline">
+            Back to home
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   const links = dashboardLinks[user.role] ?? [];
