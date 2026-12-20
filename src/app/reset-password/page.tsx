@@ -4,6 +4,7 @@ import { FormEvent, Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
+import PasswordInput from "@/components/PasswordInput";
 import api from "@/lib/api";
 import { getErrorMessage } from "@/lib/utils";
 
@@ -65,16 +66,14 @@ function ResetForm() {
           >
             New password
           </label>
-          <input
+          <PasswordInput
             id="n-password"
-            type="password"
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
               setError("");
             }}
             placeholder="Uppercase, lowercase, 6+ characters"
-            className="input-field"
           />
         </div>
         <div>
@@ -84,15 +83,13 @@ function ResetForm() {
           >
             Confirm password
           </label>
-          <input
+          <PasswordInput
             id="n-confirm"
-            type="password"
             value={confirm}
             onChange={(e) => {
               setConfirm(e.target.value);
               setError("");
             }}
-            className="input-field"
           />
           {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
         </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import GoogleButton from "@/components/GoogleButton";
+import PasswordInput from "@/components/PasswordInput";
 import { User, useAuth } from "@/context/AuthContext";
 import { dashboardPath, getErrorMessage, safeRedirect } from "@/lib/utils";
 
@@ -60,14 +61,12 @@ function LoginForm() {
           >
             Password
           </label>
-          <input
+          <PasswordInput
             id="l-password"
-            type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Your password"
-            className="input-field"
           />
           <div className="mt-2 text-right">
             <Link

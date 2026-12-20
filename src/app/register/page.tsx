@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import GoogleButton from "@/components/GoogleButton";
+import PasswordInput from "@/components/PasswordInput";
 import { useAuth } from "@/context/AuthContext";
 import { dashboardPath, getErrorMessage } from "@/lib/utils";
 
@@ -136,13 +137,11 @@ export default function RegisterPage() {
             >
               Password
             </label>
-            <input
+            <PasswordInput
               id="r-password"
-              type="password"
               value={form.password}
               onChange={(e) => update("password", e.target.value)}
               placeholder="Uppercase, lowercase, 6+ characters"
-              className="input-field"
             />
             {errors.password && (
               <p className="mt-1 text-xs text-red-700">{errors.password}</p>
