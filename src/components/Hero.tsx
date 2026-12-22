@@ -10,7 +10,7 @@ import {
   useTransform,
   Variants,
 } from "framer-motion";
-import { LuArrowRight, LuTag } from "react-icons/lu";
+import { LuArrowRight, LuLeaf, LuSprout, LuTag } from "react-icons/lu";
 import api from "@/lib/api";
 import { HERO_CATEGORIES } from "@/lib/categories";
 import { Product } from "@/lib/types";
@@ -49,12 +49,18 @@ const rise: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
-function FeaturedCard({ product }: { product: Product }) {
+function FeaturedCard({
+  product,
+  className = "w-44 shrink-0",
+}: {
+  product: Product;
+  className?: string;
+}) {
   const hasOffer = product.discountPrice > 0;
   return (
     <Link
       href={`/shop/${product._id}`}
-      className="group block w-44 shrink-0 rounded-2xl bg-white/90 p-2.5 shadow-md backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+      className={`group block rounded-2xl bg-white/90 p-2.5 shadow-md backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl ${className}`}
     >
       <div className="h-20 overflow-hidden rounded-xl bg-mint">
         <img
@@ -92,7 +98,7 @@ export default function Hero() {
     target: bannerRef,
     offset: ["start start", "end start"],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
 
   useEffect(() => {
     let ignore = false;
@@ -100,7 +106,7 @@ export default function Hero() {
       HERO_CATEGORIES.map((category) =>
         api
           .get("/products", {
-            params: { category: category.name, limit: 3, inStock: "true" },
+            params: { category: category.name, limit: 4, inStock: "true" },
           })
           .then(
             (res) => [category.name, res.data.products as Product[]] as const,
@@ -131,7 +137,12 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [progress]);
 
+  useEffect(() => {
+    paused.current = false;
+  }, [active]);
+
   const select = (index: number) => {
+    paused.current = false;
     setActive(index);
     progress.set(0);
   };
@@ -140,15 +151,7 @@ export default function Hero() {
   const featured = products[current.name] ?? [];
 
   return (
-    <section
-      className="page-container pb-6 pt-5"
-      onMouseEnter={() => {
-        paused.current = true;
-      }}
-      onMouseLeave={() => {
-        paused.current = false;
-      }}
-    >
+    <section className="page-container pb-6 pt-5">
       <div className="grid gap-4 lg:grid-cols-[17rem_1fr]">
         <div className="flex gap-2 overflow-x-auto rounded-3xl bg-white/70 p-2 lg:flex-col lg:overflow-visible lg:p-3">
           {HERO_CATEGORIES.map((category, index) => {
@@ -184,11 +187,11 @@ export default function Hero() {
         <div>
           <div
             ref={bannerRef}
-            className="relative h-[460px] overflow-hidden rounded-3xl bg-mint md:h-[560px]"
+            className="relative min-h-[460px] overflow-hidden rounded-3xl bg-mint pb-16 md:min-h-[520px] md:pb-24"
           >
             <motion.div
               style={{ y: imageY }}
-              className="absolute inset-x-0 -top-[8%] h-[116%]"
+              className="absolute -inset-[8%]"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -208,26 +211,28 @@ export default function Hero() {
                       fill
                       priority={active === 0}
                       sizes="(max-width: 1024px) 100vw, 900px"
-                      className="object-cover"
+                      className="object-cover object-right"
                     />
                   </motion.div>
                 </motion.div>
               </AnimatePresence>
             </motion.div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`content-${current.name}`}
-                initial="hidden"
-                animate="show"
-                exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                className="absolute inset-0"
-              >
-                <div className="absolute left-4 top-4 max-w-[calc(100%-2rem)] sm:left-6 sm:top-6 md:max-w-md">
-                  <motion.div
-                    variants={textGroup}
-                    className="rounded-3xl border border-white/60 bg-white/55 p-5 shadow-lg backdrop-blur-md sm:p-7"
-                  >
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-mint from-30% via-mint/85 via-50% to-transparent max-md:bg-gradient-to-b max-md:from-mint max-md:via-mint/85 max-md:to-mint/40"
+            />
+
+            <div className="relative z-10 flex min-h-[460px] items-center p-6 sm:p-10 md:min-h-[520px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`content-${current.name}`}
+                  initial="hidden"
+                  animate="show"
+                  exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                  className="max-w-xl md:max-w-[50%]"
+                >
+                  <motion.div variants={textGroup}>
                     <motion.span
                       variants={rise}
                       className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-semibold text-leaf"
@@ -238,7 +243,7 @@ export default function Hero() {
 
                     <motion.h1
                       variants={headingVariants}
-                      className="mt-3 text-2xl font-bold leading-tight sm:text-3xl"
+                      className="mt-3 text-2xl font-bold leading-tight text-leaf sm:text-3xl"
                     >
                       {current.heading.split(" ").map((word, index) => (
                         <span
@@ -257,43 +262,63 @@ export default function Hero() {
 
                     <motion.p
                       variants={rise}
-                      className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/80 sm:text-base"
+                      className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/85 sm:text-base"
                     >
                       {current.description}
                     </motion.p>
 
                     <motion.div variants={rise} className="mt-5">
-                      <Magnetic>
-                        <Link
-                          href={`/shop?category=${encodeURIComponent(current.name)}`}
-                          className="btn-primary"
-                        >
-                          {current.button}
-                          <LuArrowRight size={18} />
-                        </Link>
-                      </Magnetic>
+                      <div
+                        className="inline-block"
+                        onMouseEnter={() => {
+                          paused.current = true;
+                        }}
+                        onMouseLeave={() => {
+                          paused.current = false;
+                        }}
+                      >
+                        <Magnetic>
+                          <Link
+                            href={`/shop?category=${encodeURIComponent(current.name)}`}
+                            className="btn-primary"
+                          >
+                            {current.button}
+                            <LuArrowRight size={18} />
+                          </Link>
+                        </Magnetic>
+                      </div>
                     </motion.div>
                   </motion.div>
-                </div>
-
-                <motion.div
-                  variants={featuredGroup}
-                  className="absolute bottom-4 right-4 hidden gap-3 md:flex"
-                >
-                  {loading
-                    ? [0, 1, 2].map((item) => (
-                        <div key={item} className="skeleton h-36 w-44" />
-                      ))
-                    : featured.map((product) => (
-                        <motion.div key={product._id} variants={rise}>
-                          <FeaturedCard product={product} />
-                        </motion.div>
-                      ))}
                 </motion.div>
-              </motion.div>
-            </AnimatePresence>
+              </AnimatePresence>
+            </div>
 
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-white/40">
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute left-6 top-6 hidden text-primary/50 md:block"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <LuLeaf size={64} className="-rotate-12" />
+            </motion.div>
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute bottom-8 left-10 hidden text-primary/50 md:block"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <LuSprout size={56} className="rotate-12" />
+            </motion.div>
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute right-8 top-10 hidden text-primary/50 md:block"
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <LuLeaf size={90} className="rotate-45" />
+            </motion.div>
+
+            <div className="absolute inset-x-0 top-0 h-1 bg-white/40">
               <motion.div
                 style={{ scaleX: progress }}
                 className="h-full origin-left bg-peach"
@@ -301,15 +326,54 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mt-3 flex gap-3 overflow-x-auto pb-2 md:hidden">
-            {loading
-              ? [0, 1, 2].map((item) => (
-                  <div key={item} className="skeleton h-36 w-44 shrink-0" />
-                ))
-              : featured.map((product) => (
-                  <FeaturedCard key={product._id} product={product} />
-                ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`featured-${current.name}`}
+              variants={featuredGroup}
+              initial="hidden"
+              animate="show"
+              exit={{ opacity: 0, transition: { duration: 0.25 } }}
+              className="relative z-10 -mt-14 px-3 md:px-8"
+            >
+              <div
+                className="hidden grid-cols-4 gap-3 md:grid"
+                onMouseEnter={() => {
+                  paused.current = true;
+                }}
+                onMouseLeave={() => {
+                  paused.current = false;
+                }}
+              >
+                {loading
+                  ? [0, 1, 2, 3].map((item) => (
+                      <div key={item} className="skeleton h-36" />
+                    ))
+                  : featured.map((product) => (
+                      <motion.div key={product._id} variants={rise}>
+                        <FeaturedCard product={product} className="w-full" />
+                      </motion.div>
+                    ))}
+              </div>
+
+              <div
+                className="flex gap-3 overflow-x-auto pb-2 md:hidden"
+                onMouseEnter={() => {
+                  paused.current = true;
+                }}
+                onMouseLeave={() => {
+                  paused.current = false;
+                }}
+              >
+                {loading
+                  ? [0, 1, 2, 3].map((item) => (
+                      <div key={item} className="skeleton h-36 w-44 shrink-0" />
+                    ))
+                  : featured.map((product) => (
+                      <FeaturedCard key={product._id} product={product} />
+                    ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

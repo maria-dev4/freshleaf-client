@@ -30,7 +30,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Crisp, farm-fresh vegetables picked for your daily meals and delivered to your door.',
     button: 'Shop Vegetables',
     badge: 'Farm fresh daily',
-    image: '/hero/vegetables.jpg',
+    image: '/hero/vegetables2.jpg'
   },
   {
     name: 'Fresh Fruits',
@@ -50,7 +50,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Hygienically handled meat and fresh fish from trusted local stores.',
     button: 'Shop Meat & Fish',
     badge: 'Handled with care',
-    image: '/hero/meat-fish.jpg',
+    image: '/hero/meat-fish2.jpg',
   },
   {
     name: 'Dairy & Eggs',
@@ -60,7 +60,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Milk, eggs, yogurt and more, collected fresh to start your day right.',
     button: 'Shop Dairy & Eggs',
     badge: 'Fresh every morning',
-    image: '/hero/dairy-eggs.jpg',
+    image: '/hero/dairy-eggs2.jpg',
   },
   {
     name: 'Rice & Essentials',
@@ -70,7 +70,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Rice, oil, lentils and every pantry essential at fair prices.',
     button: 'Shop Essentials',
     badge: 'Great value packs',
-    image: '/hero/rice-essentials.jpg',
+    image: '/hero/rice2.jpg',
   },
   {
     name: 'Snacks & Beverages',
@@ -80,7 +80,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Tasty snacks and refreshing drinks for tea time, movie nights and everything between.',
     button: 'Shop Snacks',
     badge: 'Crunchy and cool',
-    image: '/hero/snacks-beverages.jpg',
+    image: '/hero/snacks-beverages2.jpg',
   },
   {
     name: 'Bakery',
@@ -90,7 +90,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Fresh bread, cookies and pastries baked to make every day a little sweeter.',
     button: 'Shop Bakery',
     badge: 'Freshly baked',
-    image: '/hero/bakery.jpg',
+    image: '/hero/bakery2.jpg',
   },
   {
     name: 'Household Essentials',
@@ -100,6 +100,6 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Cleaning and everyday household items so your home always feels fresh.',
     button: 'Shop Household',
     badge: 'Everyday savers',
-    image: '/hero/household.jpg',
+    image: '/hero/household2.jpg',
   },
 ]
