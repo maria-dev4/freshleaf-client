@@ -106,11 +106,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-leaf/10 bg-cream/90 backdrop-blur">
       <div className="page-container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <img src="/icon.svg" alt="FreshLeaf" className="h-10 w-10" />
-          <span className="font-heading text-2xl font-bold">
-            <span className="text-leaf">Fresh</span>
-            <span className="text-leaf-light">Leaf</span>
-          </span>
+          <img
+            src="/logo.svg"
+            alt="FreshLeaf"
+            className="h-11 w-auto shrink-0 sm:h-14"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">

@@ -141,7 +141,7 @@ export default function RegisterPage() {
               id="r-password"
               value={form.password}
               onChange={(e) => update("password", e.target.value)}
-              placeholder="Uppercase, lowercase, 6+ characters"
+              placeholder="Create a strong password"
             />
             {errors.password && (
               <p className="mt-1 text-xs text-red-700">{errors.password}</p>

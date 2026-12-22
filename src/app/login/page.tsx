@@ -66,7 +66,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Your password"
+            placeholder="Enter your strong password"
           />
           <div className="mt-2 text-right">
             <Link
