@@ -51,6 +51,7 @@ export default function ProfileForm() {
               <img
                 src={photoURL}
                 alt=""
+                referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
             ) : (

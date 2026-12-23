@@ -83,7 +83,6 @@ export default function Navbar() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
-  const firstName = user ? user.name.split(" ")[0] : "";
 
   const handleLogout = async () => {
     await logout();
@@ -130,12 +129,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          {user && (
-            <span className="hidden text-sm font-medium text-leaf xl:block">
-              Happy Shopping, {firstName}!
-            </span>
-          )}
-
           <button
             onClick={() => setSearchOpen((open) => !open)}
             aria-label="Search"
@@ -175,6 +168,7 @@ export default function Navbar() {
                   <img
                     src={user.photoURL}
                     alt=""
+                    referrerPolicy="no-referrer"
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -255,11 +249,6 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav className="border-t border-leaf/10 bg-cream px-5 py-3 md:hidden">
-          {user && (
-            <p className="px-4 pb-2 text-sm font-semibold text-leaf">
-              Happy Shopping, {firstName}!
-            </p>
-          )}
           {links.map((link) => (
             <Link
               key={link.href}

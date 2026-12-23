@@ -10,8 +10,9 @@ import {
   useTransform,
   Variants,
 } from "framer-motion";
-import { LuArrowRight, LuLeaf, LuSprout, LuTag } from "react-icons/lu";
+import { LuArrowRight, LuShoppingCart, LuTag } from "react-icons/lu";
 import api from "@/lib/api";
+import { useCart } from "@/context/CartContext";
 import { HERO_CATEGORIES } from "@/lib/categories";
 import { Product } from "@/lib/types";
 import Magnetic from "./Magnetic";
@@ -51,38 +52,71 @@ const rise: Variants = {
 
 function FeaturedCard({
   product,
-  className = "w-44 shrink-0",
+  className = "w-40 shrink-0",
 }: {
   product: Product;
   className?: string;
 }) {
+  const { addToCart } = useCart();
+  const imageRef = useRef<HTMLImageElement>(null);
   const hasOffer = product.discountPrice > 0;
+  const percent = hasOffer
+    ? Math.round((1 - product.discountPrice / product.price) * 100)
+    : 0;
   return (
-    <Link
-      href={`/shop/${product._id}`}
-      className={`group block rounded-2xl bg-white/90 p-2.5 shadow-md backdrop-blur transition duration-300 hover:-translate-y-1 hover:shadow-xl ${className}`}
+    <div
+      className={`group relative flex max-w-[14rem] flex-col justify-self-center overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-white/80 via-white/55 to-mint/45 p-2 shadow-[0_12px_32px_-4px_rgba(64,91,53,0.18),0_2px_8px_rgba(64,91,53,0.10)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-1.5 hover:border-white/80 hover:shadow-[0_20px_44px_-6px_rgba(64,91,53,0.24),0_4px_12px_rgba(64,91,53,0.12)] ${className}`}
     >
-      <div className="h-20 overflow-hidden rounded-xl bg-mint">
+      <Link
+        href={`/shop/${product._id}`}
+        aria-label={product.name}
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      />
+
+      <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-mint/70">
         <img
+          ref={imageRef}
           src={product.image}
-          alt=" "
+          alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
         />
-      </div>
-      <p className="mt-2 truncate text-sm font-semibold text-leaf">
-        {product.name}
-      </p>
-      <p className="text-xs text-ink/75">{product.unit}</p>
-      <p className="mt-0.5 text-sm font-bold text-leaf">
-        ৳{product.finalPrice}
         {hasOffer && (
-          <span className="ml-1.5 text-xs font-normal text-ink/40 line-through">
-            ৳{product.price}
+          <span className="absolute left-1.5 top-1.5 rounded-full bg-peach px-1.5 py-0.5 text-[10px] font-bold text-leaf shadow-sm">
+            -{percent}%
           </span>
         )}
-      </p>
-    </Link>
+      </div>
+
+      <div className="flex flex-1 flex-col px-0.5 pb-0.5 pt-2">
+        <p className="truncate text-[13px] font-semibold text-leaf">
+          {product.name}
+        </p>
+        <p className="mt-0.5 text-[11px] text-ink/70">{product.unit}</p>
+        <div className="mt-1.5 flex items-end justify-between gap-1.5">
+          <p className="text-[13px] font-bold text-leaf">
+            ৳{product.finalPrice}
+            {hasOffer && (
+              <span className="ml-1 text-[11px] font-normal text-ink/40 line-through">
+                ৳{product.price}
+              </span>
+            )}
+          </p>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              addToCart(product, imageRef.current);
+            }}
+            aria-label={`Add ${product.name} to cart`}
+            className="relative z-20 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-leaf text-cream shadow-sm transition duration-300 hover:scale-105 hover:bg-leaf/90 active:scale-95"
+          >
+            <LuShoppingCart size={14} />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -98,7 +132,7 @@ export default function Hero() {
     target: bannerRef,
     offset: ["start start", "end start"],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-3%", "3%"]);
 
   useEffect(() => {
     let ignore = false;
@@ -152,8 +186,8 @@ export default function Hero() {
 
   return (
     <section className="page-container pb-6 pt-5">
-      <div className="grid gap-4 lg:grid-cols-[17rem_1fr]">
-        <div className="flex gap-2 overflow-x-auto rounded-3xl bg-white/70 p-2 lg:flex-col lg:overflow-visible lg:p-3">
+      <div className="grid gap-4 lg:grid-cols-[13rem_1fr] lg:gap-3">
+        <div className="flex gap-2 overflow-x-auto rounded-3xl bg-white/70 p-2 lg:flex-col lg:overflow-visible lg:p-2">
           {HERO_CATEGORIES.map((category, index) => {
             const Icon = category.icon;
             const isActive = index === active;
@@ -162,7 +196,7 @@ export default function Hero() {
                 key={category.name}
                 onClick={() => select(index)}
                 aria-pressed={isActive}
-                className={`relative shrink-0 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors ${
+                className={`relative shrink-0 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors lg:px-3 lg:py-2.5 ${
                   isActive
                     ? "text-leaf"
                     : "text-ink/80 hover:bg-mint hover:text-leaf"
@@ -175,8 +209,8 @@ export default function Hero() {
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="relative z-10 flex items-center gap-3 whitespace-nowrap">
-                  <Icon size={20} />
+                <span className="relative z-10 flex items-center gap-3 whitespace-nowrap lg:gap-2.5">
+                  <Icon size={20} className="h-5 w-5 lg:h-[18px] lg:w-[18px]" />
                   {category.short}
                 </span>
               </button>
@@ -187,11 +221,11 @@ export default function Hero() {
         <div>
           <div
             ref={bannerRef}
-            className="relative min-h-[460px] overflow-hidden rounded-3xl bg-mint pb-16 md:min-h-[520px] md:pb-24"
+            className="relative min-h-[480px] overflow-hidden rounded-3xl bg-leaf md:min-h-[560px]"
           >
             <motion.div
               style={{ y: imageY }}
-              className="absolute -inset-[8%]"
+              className="absolute -inset-[6%]"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -211,7 +245,7 @@ export default function Hero() {
                       fill
                       priority={active === 0}
                       sizes="(max-width: 1024px) 100vw, 900px"
-                      className="object-cover object-right"
+                      className="object-cover object-center"
                     />
                   </motion.div>
                 </motion.div>
@@ -220,22 +254,27 @@ export default function Hero() {
 
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-mint from-30% via-mint/85 via-50% to-transparent max-md:bg-gradient-to-b max-md:from-mint max-md:via-mint/85 max-md:to-mint/40"
+              className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[58%] backdrop-blur-lg md:backdrop-blur-xl [mask-image:linear-gradient(to_right,black_30%,transparent)] [-webkit-mask-image:linear-gradient(to_right,black_30%,transparent)] max-md:[mask-image:linear-gradient(to_top,black_35%,transparent)] max-md:[-webkit-mask-image:linear-gradient(to_top,black_35%,transparent)]"
             />
 
-            <div className="relative z-10 flex min-h-[460px] items-center p-6 sm:p-10 md:min-h-[520px]">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[60%] bg-gradient-to-r from-leaf/85 via-leaf/50 to-transparent max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[78%] max-md:w-full max-md:bg-gradient-to-t max-md:from-leaf/85 max-md:via-leaf/50 max-md:to-transparent"
+            />
+
+            <div className="relative z-10 flex min-h-[480px] items-end p-6 pb-20 sm:p-10 sm:pb-20 md:min-h-[560px] md:items-center md:py-10 md:pb-24 md:pl-8 md:pr-10 lg:pl-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`content-${current.name}`}
                   initial="hidden"
                   animate="show"
                   exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                  className="max-w-xl md:max-w-[50%]"
+                  className="max-w-2xl md:max-w-[48%]"
                 >
                   <motion.div variants={textGroup}>
                     <motion.span
                       variants={rise}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-xs font-semibold text-leaf"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md"
                     >
                       <LuTag size={13} />
                       {current.badge}
@@ -243,7 +282,7 @@ export default function Hero() {
 
                     <motion.h1
                       variants={headingVariants}
-                      className="mt-3 text-2xl font-bold leading-tight text-leaf sm:text-3xl"
+                      className="mt-3 max-w-[20ch] text-balance text-2xl font-bold leading-tight !text-white drop-shadow [text-shadow:0_2px_18px_rgba(64,91,53,0.5)] sm:max-w-[22ch] sm:text-3xl"
                     >
                       {current.heading.split(" ").map((word, index) => (
                         <span
@@ -262,7 +301,7 @@ export default function Hero() {
 
                     <motion.p
                       variants={rise}
-                      className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/85 sm:text-base"
+                      className="mt-3 max-w-md line-clamp-3 text-sm leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(64,91,53,0.5)] sm:text-base"
                     >
                       {current.description}
                     </motion.p>
@@ -280,7 +319,7 @@ export default function Hero() {
                         <Magnetic>
                           <Link
                             href={`/shop?category=${encodeURIComponent(current.name)}`}
-                            className="btn-primary"
+                            className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-6 py-3 font-semibold text-white backdrop-blur-md transition hover:bg-white/30"
                           >
                             {current.button}
                             <LuArrowRight size={18} />
@@ -293,32 +332,7 @@ export default function Hero() {
               </AnimatePresence>
             </div>
 
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute left-6 top-6 hidden text-primary/50 md:block"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <LuLeaf size={64} className="-rotate-12" />
-            </motion.div>
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute bottom-8 left-10 hidden text-primary/50 md:block"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <LuSprout size={56} className="rotate-12" />
-            </motion.div>
-            <motion.div
-              aria-hidden
-              className="pointer-events-none absolute right-8 top-10 hidden text-primary/50 md:block"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <LuLeaf size={90} className="rotate-45" />
-            </motion.div>
-
-            <div className="absolute inset-x-0 top-0 h-1 bg-white/40">
+            <div className="absolute inset-x-0 top-0 z-20 h-1 bg-white/40">
               <motion.div
                 style={{ scaleX: progress }}
                 className="h-full origin-left bg-peach"

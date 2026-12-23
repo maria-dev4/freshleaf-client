@@ -90,6 +90,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                 <img
                   src={user.photoURL}
                   alt=""
+                  referrerPolicy="no-referrer"
                   className="h-full w-full object-cover"
                 />
               ) : (
