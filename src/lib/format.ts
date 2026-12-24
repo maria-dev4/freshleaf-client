@@ -1,6 +1,7 @@
 export const ORDER_STATUSES = [
   'Pending',
   'Confirmed',
+  'Processing',
   'Ready for Delivery',
   'Out for Delivery',
   'Delivered',
@@ -21,4 +22,5 @@ export const statusClasses: Record<string, string> = {
   Cancelled: 'bg-red-100 text-red-800',
   Paid: 'bg-primary text-ink',
   Unpaid: 'bg-orange-100 text-orange-900',
+  Processing: 'bg-primary/60 text-ink',
 }

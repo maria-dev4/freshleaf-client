@@ -10,15 +10,19 @@ import {
   useTransform,
   Variants,
 } from "framer-motion";
-import { LuArrowRight, LuShoppingCart, LuTag } from "react-icons/lu";
+import { LuArrowRight, LuTag } from "react-icons/lu";
 import api from "@/lib/api";
-import { useCart } from "@/context/CartContext";
 import { HERO_CATEGORIES } from "@/lib/categories";
 import { Product } from "@/lib/types";
 import Magnetic from "./Magnetic";
 
 const SLIDE_TIME = 6000;
 const TICK = 50;
+
+const SIDEBAR_LABELS: Record<string, string> = {
+  "Rice & Essentials": "Rice & Grains",
+  "Snacks & Beverages": "Quick Bites",
+};
 
 const imageVariants: Variants = {
   hidden: { opacity: 0, scale: 1.12 },
@@ -57,8 +61,6 @@ function FeaturedCard({
   product: Product;
   className?: string;
 }) {
-  const { addToCart } = useCart();
-  const imageRef = useRef<HTMLImageElement>(null);
   const hasOffer = product.discountPrice > 0;
   const percent = hasOffer
     ? Math.round((1 - product.discountPrice / product.price) * 100)
@@ -75,7 +77,6 @@ function FeaturedCard({
 
       <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-mint/70">
         <img
-          ref={imageRef}
           src={product.image}
           alt={product.name}
           loading="lazy"
@@ -88,33 +89,21 @@ function FeaturedCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col px-0.5 pb-0.5 pt-2">
-        <p className="truncate text-[13px] font-semibold text-leaf">
+      <div className="flex flex-1 flex-col items-center px-0.5 pb-0.5 pt-2 text-center">
+        <p className="w-full truncate text-center text-[13px] font-semibold text-leaf">
           {product.name}
         </p>
-        <p className="mt-0.5 text-[11px] text-ink/70">{product.unit}</p>
-        <div className="mt-1.5 flex items-end justify-between gap-1.5">
-          <p className="text-[13px] font-bold text-leaf">
-            ৳{product.finalPrice}
-            {hasOffer && (
-              <span className="ml-1 text-[11px] font-normal text-ink/40 line-through">
-                ৳{product.price}
-              </span>
-            )}
-          </p>
-          <button
-            type="button"
-            onClick={(event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              addToCart(product, imageRef.current);
-            }}
-            aria-label={`Add ${product.name} to cart`}
-            className="relative z-20 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-leaf text-cream shadow-sm transition duration-300 hover:scale-105 hover:bg-leaf/90 active:scale-95"
-          >
-            <LuShoppingCart size={14} />
-          </button>
-        </div>
+        <p className="mt-0.5 text-center text-[11px] text-ink/70">
+          {product.unit}
+        </p>
+        <p className="mt-1.5 flex flex-wrap items-center justify-center gap-x-1 text-center text-[13px] font-bold text-leaf">
+          <span>৳{product.finalPrice}</span>
+          {hasOffer && (
+            <span className="text-[11px] font-normal text-ink/40 line-through">
+              ৳{product.price}
+            </span>
+          )}
+        </p>
       </div>
     </div>
   );
@@ -186,17 +175,18 @@ export default function Hero() {
 
   return (
     <section className="page-container pb-6 pt-5">
-      <div className="grid gap-4 lg:grid-cols-[13rem_1fr] lg:gap-3">
-        <div className="flex gap-2 overflow-x-auto rounded-3xl bg-white/70 p-2 lg:flex-col lg:overflow-visible lg:p-2">
+      <div className="grid gap-4 lg:grid-cols-[9rem_1fr] lg:gap-3">
+        <div className="flex gap-2 overflow-x-auto rounded-3xl bg-white/70 p-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:overflow-visible lg:p-2">
           {HERO_CATEGORIES.map((category, index) => {
             const Icon = category.icon;
             const isActive = index === active;
+            const label = SIDEBAR_LABELS[category.short] ?? category.short;
             return (
               <button
                 key={category.name}
                 onClick={() => select(index)}
                 aria-pressed={isActive}
-                className={`relative shrink-0 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors lg:px-3 lg:py-2.5 ${
+                className={`relative shrink-0 rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors lg:px-1.5 lg:py-2.5 ${
                   isActive
                     ? "text-leaf"
                     : "text-ink/80 hover:bg-mint hover:text-leaf"
@@ -209,72 +199,88 @@ export default function Hero() {
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="relative z-10 flex items-center gap-3 whitespace-nowrap lg:gap-2.5">
-                  <Icon size={20} className="h-5 w-5 lg:h-[18px] lg:w-[18px]" />
-                  {category.short}
+                <span className="relative z-10 flex flex-nowrap items-center gap-3 whitespace-nowrap lg:gap-1.5">
+                  <Icon size={20} className="h-5 w-5 shrink-0 lg:h-[18px] lg:w-[18px]" />
+                  <span className="whitespace-nowrap">{label}</span>
                 </span>
               </button>
             );
           })}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div
             ref={bannerRef}
-            className="relative min-h-[480px] overflow-hidden rounded-3xl bg-leaf md:min-h-[560px]"
+            className="relative flex min-h-[320px] flex-col overflow-hidden rounded-3xl bg-leaf max-[359px]:min-h-[350px] md:min-h-[560px]"
           >
-            <motion.div
-              style={{ y: imageY }}
-              className="absolute -inset-[6%]"
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`image-${current.name}`}
-                  initial="hidden"
-                  animate="show"
-                  exit={{ opacity: 0, transition: { duration: 0.3 } }}
-                  className="absolute inset-0"
-                >
+            <div className="absolute inset-0 z-0 w-full overflow-hidden md:z-auto md:block md:h-auto">
+              <motion.div
+                style={{ y: imageY }}
+                className="absolute -inset-[6%]"
+              >
+                <AnimatePresence mode="wait">
                   <motion.div
-                    variants={imageVariants}
+                    key={`image-${current.name}`}
+                    initial="hidden"
+                    animate="show"
+                    exit={{ opacity: 0, transition: { duration: 0.3 } }}
                     className="absolute inset-0"
                   >
-                    <Image
-                      src={current.image}
-                      alt=""
-                      fill
-                      priority={active === 0}
-                      sizes="(max-width: 1024px) 100vw, 900px"
-                      className="object-cover object-center"
-                    />
+                    <motion.div
+                      variants={imageVariants}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={current.image}
+                        alt=""
+                        fill
+                        priority={active === 0}
+                        sizes="(max-width: 1024px) 100vw, 900px"
+                        className="object-cover object-[78%_50%] md:object-center"
+                      />
+                    </motion.div>
                   </motion.div>
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
+                </AnimatePresence>
+              </motion.div>
+            </div>
 
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[58%] backdrop-blur-lg md:backdrop-blur-xl [mask-image:linear-gradient(to_right,black_30%,transparent)] [-webkit-mask-image:linear-gradient(to_right,black_30%,transparent)] max-md:[mask-image:linear-gradient(to_top,black_35%,transparent)] max-md:[-webkit-mask-image:linear-gradient(to_top,black_35%,transparent)]"
+              className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[78%] backdrop-blur-[2px] [mask-image:linear-gradient(to_right,black_20%,transparent)] [-webkit-mask-image:linear-gradient(to_right,black_20%,transparent)] md:hidden"
             />
 
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[60%] bg-gradient-to-r from-leaf/85 via-leaf/50 to-transparent max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[78%] max-md:w-full max-md:bg-gradient-to-t max-md:from-leaf/85 max-md:via-leaf/50 max-md:to-transparent"
+              className="pointer-events-none absolute inset-0 z-[2] md:hidden"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(30,58,34,0.86) 0%, rgba(42,74,40,0.80) 28%, rgba(58,92,48,0.66) 52%, rgba(70,105,56,0.44) 68%, rgba(82,116,64,0.20) 82%, rgba(82,116,64,0.04) 94%, rgba(82,116,64,0) 100%)",
+              }}
             />
 
-            <div className="relative z-10 flex min-h-[480px] items-end p-6 pb-20 sm:p-10 sm:pb-20 md:min-h-[560px] md:items-center md:py-10 md:pb-24 md:pl-8 md:pr-10 lg:pl-10">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-full backdrop-blur-lg md:block md:w-[58%] md:backdrop-blur-xl [mask-image:linear-gradient(to_right,black_30%,transparent)] [-webkit-mask-image:linear-gradient(to_right,black_30%,transparent)] max-md:[mask-image:linear-gradient(to_top,black_35%,transparent)] max-md:[-webkit-mask-image:linear-gradient(to_top,black_35%,transparent)]"
+            />
+
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-full bg-gradient-to-r from-leaf/85 via-leaf/50 to-transparent md:block md:w-[60%] max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:h-[78%] max-md:w-full max-md:bg-gradient-to-t max-md:from-leaf/85 max-md:via-leaf/50 max-md:to-transparent"
+            />
+
+            <div className="relative z-10 flex items-center px-5 pb-11 pt-5 sm:px-8 md:min-h-[560px] md:items-center md:py-10 md:pb-24 md:pl-8 md:pr-10 lg:pl-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`content-${current.name}`}
                   initial="hidden"
                   animate="show"
                   exit={{ opacity: 0, transition: { duration: 0.25 } }}
-                  className="max-w-2xl md:max-w-[48%]"
+                  className="w-[68%] sm:w-[56%] md:w-full md:max-w-[48%]"
                 >
                   <motion.div variants={textGroup}>
                     <motion.span
                       variants={rise}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md max-md:whitespace-nowrap md:border-white/40 md:bg-white/20 md:text-white md:backdrop-blur-md"
                     >
                       <LuTag size={13} />
                       {current.badge}
@@ -282,12 +288,12 @@ export default function Hero() {
 
                     <motion.h1
                       variants={headingVariants}
-                      className="mt-3 max-w-[20ch] text-balance text-2xl font-bold leading-tight !text-white drop-shadow [text-shadow:0_2px_18px_rgba(64,91,53,0.5)] sm:max-w-[22ch] sm:text-3xl"
+                      className="mt-3 text-balance font-sans text-2xl font-bold leading-tight !text-white [text-shadow:0_2px_14px_rgba(10,25,12,0.55)] sm:text-4xl md:max-w-[22ch] md:!text-[#FFFFFF] md:text-3xl md:drop-shadow md:[text-shadow:0_1px_12px_rgba(0,0,0,0.3)]"
                     >
                       {current.heading.split(" ").map((word, index) => (
                         <span
                           key={index}
-                          className="mr-2 inline-block overflow-hidden align-bottom"
+                          className="mr-2 inline-block overflow-hidden align-bottom pb-1 -mb-1"
                         >
                           <motion.span
                             variants={wordVariants}
@@ -301,14 +307,14 @@ export default function Hero() {
 
                     <motion.p
                       variants={rise}
-                      className="mt-3 max-w-md line-clamp-3 text-sm leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(64,91,53,0.5)] sm:text-base"
+                      className="mt-3 line-clamp-2 text-balance font-sans text-sm font-normal leading-relaxed text-white/85 [text-shadow:0_1px_10px_rgba(10,25,12,0.5)] sm:text-base md:max-w-lg md:text-base md:text-[#F1F5ED] md:[text-shadow:0_1px_10px_rgba(0,0,0,0.25)]"
                     >
                       {current.description}
                     </motion.p>
 
                     <motion.div variants={rise} className="mt-5">
                       <div
-                        className="inline-block"
+                        className="block w-full sm:inline-block sm:w-auto"
                         onMouseEnter={() => {
                           paused.current = true;
                         }}
@@ -316,10 +322,10 @@ export default function Hero() {
                           paused.current = false;
                         }}
                       >
-                        <Magnetic>
+                        <Magnetic className="block w-full sm:inline-block sm:w-auto">
                           <Link
                             href={`/shop?category=${encodeURIComponent(current.name)}`}
-                            className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-6 py-3 font-semibold text-white backdrop-blur-md transition hover:bg-white/30"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-transparent bg-peach px-4 py-3 font-sans font-semibold text-ink transition hover:bg-sun max-md:whitespace-nowrap sm:w-auto sm:px-6 md:border-white/40 md:bg-white/20 md:text-white md:backdrop-blur-md md:hover:bg-white/30"
                           >
                             {current.button}
                             <LuArrowRight size={18} />
@@ -338,6 +344,25 @@ export default function Hero() {
                 className="h-full origin-left bg-peach"
               />
             </div>
+
+            <div className="absolute bottom-3 left-5 z-20 flex items-center gap-0.5 sm:left-8 md:hidden">
+              {HERO_CATEGORIES.map((category, index) => (
+                <button
+                  key={category.name}
+                  type="button"
+                  onClick={() => select(index)}
+                  aria-label={`Show ${category.short}`}
+                  aria-current={index === active ? "true" : undefined}
+                  className="flex h-5 items-center px-0.5"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-300 ${
+                      index === active ? "w-5 bg-white" : "w-1.5 bg-white/40"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           <AnimatePresence mode="wait">
@@ -347,7 +372,7 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               exit={{ opacity: 0, transition: { duration: 0.25 } }}
-              className="relative z-10 -mt-14 px-3 md:px-8"
+              className="relative z-10 mt-5 px-0 md:-mt-14 md:px-8"
             >
               <div
                 className="hidden grid-cols-4 gap-3 md:grid"
@@ -366,24 +391,6 @@ export default function Hero() {
                       <motion.div key={product._id} variants={rise}>
                         <FeaturedCard product={product} className="w-full" />
                       </motion.div>
-                    ))}
-              </div>
-
-              <div
-                className="flex gap-3 overflow-x-auto pb-2 md:hidden"
-                onMouseEnter={() => {
-                  paused.current = true;
-                }}
-                onMouseLeave={() => {
-                  paused.current = false;
-                }}
-              >
-                {loading
-                  ? [0, 1, 2, 3].map((item) => (
-                      <div key={item} className="skeleton h-36 w-44 shrink-0" />
-                    ))
-                  : featured.map((product) => (
-                      <FeaturedCard key={product._id} product={product} />
                     ))}
               </div>
             </motion.div>

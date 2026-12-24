@@ -30,7 +30,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Crisp, farm-fresh vegetables picked for your daily meals and delivered to your door.',
     button: 'Shop Now',
     badge: 'Farm fresh daily',
-    image: '/hero/vegetables2.jpg'
+    image: '/hero/vegetables.jpg',
   },
   {
     name: 'Fresh Fruits',
@@ -40,7 +40,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Juicy seasonal fruits, full of flavour and goodness, ready whenever you crave something sweet.',
     button: 'Shop Now',
     badge: 'Seasonal favourites',
-    image: '/hero/fruits.jpg',
+    image: '/hero/fruits2.jpg',
   },
   {
     name: 'Meat & Fish',
@@ -50,7 +50,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Hygienically handled meat and fresh fish from trusted local stores.',
     button: 'Shop Now',
     badge: 'Handled with care',
-    image: '/hero/meat-fish2.jpg',
+    image: '/hero/meat-fish.jpg',
   },
   {
     name: 'Dairy & Eggs',
@@ -70,7 +70,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Rice, oil, lentils and every pantry essential at fair prices.',
     button: 'Shop Now',
     badge: 'Great value packs',
-    image: '/hero/rice2.jpg',
+    image: '/hero/rice.jpg',
   },
   {
     name: 'Snacks & Beverages',
@@ -80,7 +80,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Tasty snacks and refreshing drinks for tea time, movie nights and everything between.',
     button: 'Shop Now',
     badge: 'Crunchy and cool',
-    image: '/hero/snacks-beverages2.jpg',
+    image: '/hero/snacks.jpg',
   },
   {
     name: 'Bakery',
@@ -90,7 +90,7 @@ export const HERO_CATEGORIES: CategoryInfo[] = [
     description: 'Fresh bread, cookies and pastries baked to make every day a little sweeter.',
     button: 'Shop Now',
     badge: 'Freshly baked',
-    image: '/hero/bakery2.jpg',
+    image: '/hero/backry3.jpg',
   },
   {
     name: 'Household Essentials',
