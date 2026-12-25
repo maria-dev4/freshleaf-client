@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -51,6 +51,17 @@ export default function CheckoutPage() {
   const [method, setMethod] = useState<"cod" | "stripe">("cod");
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setSubmitting(false);
+        api.post("/orders/cancel-payment", {}).catch(() => undefined);
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
 
   const update = (field: keyof Errors, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
