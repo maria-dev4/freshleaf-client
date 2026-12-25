@@ -24,9 +24,11 @@ export default function Footer() {
         <div className="page-container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-cream">
-                <img src="/logo.svg" alt="FreshLeaf" className="h-12 w-12" />
-              </span>
+              <img
+                src="/logo.svg"
+                alt="FreshLeaf"
+                className="h-14 w-auto rounded-xl bg-cream p-2"
+              />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/75">
               Fresh groceries from trusted local stores, delivered to your door.
