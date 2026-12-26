@@ -7,6 +7,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { AuthProvider } from "@/context/AuthContext";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import SplashScreen from "@/components/SplashScreen";
 
 export default function Providers({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export default function Providers({ children }: { children: ReactNode }) {
       clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ""}
     >
       <AuthProvider>
+        <SplashScreen />
         <CartProvider>
           <WishlistProvider>
             {children}
