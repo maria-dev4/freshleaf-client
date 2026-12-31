@@ -9,6 +9,7 @@ FreshLeaf is a full-stack grocery marketplace where customers can explore produc
 - **Server Repository:** https://github.com/maria-dev4/freshleaf-server
 
 ### ✨ Key Features
+- Authentication with Better Auth.
 - Role-based dashboards for Customers, Store Managers, and Admins.
 - Dynamic hero carousel, category navigation, and featured products.
 - Product search, filters, sorting, and pagination.
@@ -21,7 +22,7 @@ FreshLeaf is a full-stack grocery marketplace where customers can explore produc
 - Responsive UI with smooth animations and loading states.
 
 ### 🛠️ Tech Stack
-**Frontend:** Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Axios, Recharts.
+**Frontend:** Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Axios, Recharts, better-auth.
 
 **Backend:** Node.js, Express.js, MongoDB.
 
