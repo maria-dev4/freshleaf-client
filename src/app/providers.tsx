@@ -13,6 +13,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   return (
     <GoogleOAuthProvider
       clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ""}
+      locale="en"
     >
       <AuthProvider>
         <SplashScreen />
