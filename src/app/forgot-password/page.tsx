@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { LuMailCheck } from "react-icons/lu";
-import api from "@/lib/api";
+import { authClient, assertAuthSuccess } from "@/lib/auth-client";
 import { getErrorMessage } from "@/lib/utils";
 
 export default function ForgotPasswordPage() {
@@ -16,7 +16,11 @@ export default function ForgotPasswordPage() {
     event.preventDefault();
     setSending(true);
     try {
-      await api.post("/auth/forgot-password", { email });
+      const { error } = await authClient.requestPasswordReset({
+        email,
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      assertAuthSuccess(error);
       setSent(true);
     } catch (error) {
       toast.error(getErrorMessage(error));

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import PasswordInput from "@/components/PasswordInput";
-import api from "@/lib/api";
+import { authClient, assertAuthSuccess } from "@/lib/auth-client";
 import { getErrorMessage } from "@/lib/utils";
 
 function ResetForm() {
@@ -44,7 +44,11 @@ function ResetForm() {
     setError("");
     setSaving(true);
     try {
-      await api.post("/auth/reset-password", { email, token, password });
+      const { error: authError } = await authClient.resetPassword({
+        newPassword: password,
+        token,
+      });
+      assertAuthSuccess(authError);
       toast.success("Password updated, please login");
       router.push("/login");
     } catch (err) {
